@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zeros off the diagonal are admissible and omit edges. Connectivity is path connectivity on ten modes. Diagonal terms have no sign restriction.",
+      "clause": "admissible-coupling",
+      "conclusion": "Every coupling satisfying these restrictions and the phase identity is subject to the 25-edge bound.",
+      "definitions": "The two Fin 10 indices describe the ten modes, the entries are real, and IsSymm equates transposed entries.",
+      "dependencies": "Matrix, Fin and SimpleGraph are Mathlib objects. The graph relation uses the same real matrix H as the sign test.",
+      "hypotheses": "The antecedents require symmetry, nonnegativity off the diagonal, and reachability between all vertices in the simple support graph.",
+      "nonvacuity": "The pinned result explicitly establishes hsymm, hnonneg and hconnected for its 23-edge witness.",
+      "quantifiers": "The theorem universally quantifies one coupling matrix and applies the sign condition to every distinct index pair.",
+      "scope_and_credit": "Section III defines the connected graph model, and §III.E(i) describes a simultaneously positive gauge. The frozen archive selects this gauge and the exact matrix model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When either index is zero the exponential is one, so the first row and first column have the specified constant value.",
+      "clause": "fourier-kernel",
+      "conclusion": "The reference on the right of the matrix identity is precisely the normalized negative-exponent discrete Fourier transform.",
+      "definitions": "Casting Fin indices through their natural representatives yields the product xy. The exponential uses the imaginary unit and the normalization divides by the positive square root of ten.",
+      "dependencies": "Complex.exp, Real.pi, Complex.I and Real.sqrt are the Mathlib functions and constants that implement this kernel.",
+      "hypotheses": "The Fourier matrix is a fixed constant of the target. The exact realization compares every output and input matrix entry to this kernel.",
+      "nonvacuity": "The fixed result uses the very same Fourier kernel at lines 37–38 and gives a realization of that kernel with diagonal phases.",
+      "quantifiers": "The two indices independently range over all ten modes, including zero. Each entry is fixed by the same Fourier formula.",
+      "scope_and_credit": "The root ω = exp(−2πi/N) and the normalization 1/√N are stated in Barriga et al., p. 2, Eq. (4) and the following sign convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Multiplication by a positive interaction length preserves symmetry, off-diagonal signs and zeros. At fixed time one the scalar leaves the generator itself.",
+      "clause": "propagator",
+      "conclusion": "The middle factor in the realization identity is the exponential of the scaled complex matrix generator.",
+      "definitions": "The real matrix is coerced entrywise to the complex matrices, multiplied by −i, and exponentiated in the matrix algebra with the operator norm.",
+      "dependencies": "The target uses Mathlib operator norm algebra instances, and the fixed result unfolds hamiltonianPropagator and hamiltonianGenerator at lines 657–661.",
+      "hypotheses": "The paper absorbs the positive propagation length into both coupling and propagation coefficients. The frozen H represents these scaled coefficients.",
+      "nonvacuity": "The upstream proof unfolds its propagator at time one to NormedSpace.exp of the same negative imaginary scalar times the coerced matrix.",
+      "quantifiers": "Every candidate H is fed to the same propagator at the fixed normalized time one.",
+      "scope_and_credit": "The propagation law is Eq. (2) on p. 2. The adjacent prose absorbs z into the coefficients, which justifies the frozen time convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Phase one is permitted at any position. Each scalar has modulus one and is invertible. Off-diagonal entries of a diagonal phase matrix are zero.",
+      "clause": "phase-matrices",
+      "conclusion": "Together the two witnesses supply a valid phase adjustment on each side of the propagator in the exact identity.",
+      "definitions": "Matrix.diagonal places the complex vector on the diagonal. The complex norm expresses scalar modulus.",
+      "dependencies": "The phase condition uses Mathlib complex norm and Matrix.diagonal, with a vector indexed by Fin 10.",
+      "hypotheses": "The realization antecedent applies this condition to both the input and the output phase witnesses.",
+      "nonvacuity": "The pinned result constructs two diagonal vectors and proves their norms are one at lines 799–803.",
+      "quantifiers": "For each phase matrix there exists one vector of complex scalars, and modulus one is required for each of its ten entries.",
+      "scope_and_credit": "Barriga et al. describe input and output diagonal phase-shifter matrices in §II.A and exhibit them in Eq. (6). Section II.B, Eq. (29), gives the general dephasing order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality includes every entry including the first row and column. The scope uses fixed labels and the displayed matrix product.",
+      "clause": "exact-realization",
+      "conclusion": "An exact phase realization by H triggers the natural-number lower bound for that same H.",
+      "definitions": "Matrix multiplication puts the output phases on the left and the input phases on the right. Equality is between matrices indexed in the fixed Fourier order.",
+      "dependencies": "The identity uses the target propagator and Fourier kernel and the Mathlib matrix algebra. The stated antecedent has no numerical tolerance parameter.",
+      "hypotheses": "The antecedent requires both phase conditions and exact equality of the full matrix, including the phases of each entry.",
+      "nonvacuity": "The fixed upstream result constructs both phase matrices and proves the product is exactly F10 at lines 799–807.",
+      "quantifiers": "The input and output phase witnesses are existentially quantified inside the implication for each universally quantified candidate H.",
+      "scope_and_credit": "Equations (6)–(7) and (29) motivate the product in this order. The archived specialization fixes labels and leaves relabellings used in some other paper examples outside this target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Increasing order excludes loops and repeated counting. An absent coupling contributes zero edges, and a complete ten-vertex simple graph has 45 edges.",
+      "clause": "edge-count",
+      "conclusion": "The resulting natural number counts nonzero off-diagonal couplings exactly once and is compared with 25.",
+      "definitions": "The support adjacency is the nonzero relation between distinct modes, and symmetry of H agrees with the symmetrization in SimpleGraph.fromRel.",
+      "dependencies": "The count uses Mathlib finite sets and Fin order. The support graph separately uses SimpleGraph.fromRel for the connectivity antecedent.",
+      "hypotheses": "For the symmetric matrices in scope, H x y ≠ 0 is equivalent to H y x ≠ 0. This makes the increasing-pair count coincide with the edges of the support graph.",
+      "nonvacuity": "The pinned proof identifies the support relation and computes edgeCount H = 23 at lines 766–781 and 808–823.",
+      "quantifiers": "The cardinality ranges over every pair of mode indices and retains the single increasing representative of each qualifying unordered pair.",
+      "scope_and_credit": "Section III treats couplings as undirected edges. The size convention agrees with |E(K_N)| = N(N−1)/2 on p. 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero, positive and negative real diagonal values are in the domain. The counting definition retains only strictly increasing pairs.",
+      "clause": "diagonal-terms",
+      "conclusion": "The diagonal can affect the exponential in the realization hypothesis and contributes zero edges to the count.",
+      "definitions": "The real diagonal represents propagation constants, while the off-diagonal entries represent intermode couplings.",
+      "dependencies": "Fin indexing and real matrix entries encode the diagonal parameters directly. Simple graph adjacency excludes self-edges.",
+      "hypotheses": "Symmetry imposes no condition on H x x, and the premise x ≠ y restricts the nonnegativity condition to different modes.",
+      "nonvacuity": "The pinned counterexample supplies a full real matrix and checks the sign condition only on distinct indices.",
+      "quantifiers": "The universal quantifier on H includes all choices of ten real diagonal entries satisfying the stated realization and support hypotheses.",
+      "scope_and_credit": "Propagation constants β_l are distinguished from couplings in Eq. (1) and §III, with Eq. (32) treating them as model parameters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Twenty-five satisfies the bound, and 31 is the first count in Eq. (41). An edge count of 23 lies below both thresholds.",
+      "clause": "lower-bound",
+      "conclusion": "The Lean proposition asserts the lower inequality. A single admissible exact realization with 23 edges therefore yields the negation of the whole frozen proposition.",
+      "definitions": "For Eq. (42), |E(R_ℓ)| = Nℓ/2 = 25 at N = 10 and ℓ = 5. Eq. (41) starts at |E(K_9)| − 5 = 31.",
+      "dependencies": "The conclusion uses the defined natural-number edgeCount. The independent solution invokes result : ¬ claim at the fixed upstream revision.",
+      "hypotheses": "In the remaining-solution range below 31 the source lower inequality applies. For edge counts at least 31 it follows just from the ordered natural-number bounds.",
+      "nonvacuity": "The paper reports four 5-regular numerical realizations. The pinned result gives an exact witness with 23 edges, so the implication tests substantive hypotheses.",
+      "quantifiers": "Each H satisfying the full set of hypotheses is required to meet the inclusive bound on its own edge count.",
+      "scope_and_credit": "Barriga et al. proposed the inequality in §III.D. The ten-mode specialization is supported by the p. 11 text and Table I. TrureTuring supplies the later refutation of this scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5035147849ae0a2bfb3562e98307992323fa057b47920a0e1984d9c378179558",
+  "repository": "lean4human/L4H-20261209-164928-E32F-BarrigaTenModeFourierEdgeBound",
+  "reviewer_operation": "site-review-7Tr52bwoy9bRgnX634vZ77qcML_8Dmv2_1NKz2m7iWg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight anchored clauses cover the entire frozen mathematical statement and its definitions. They account for the real symmetric ten-mode matrix, the sign and connectivity hypotheses, the normalized negative-exponent Fourier matrix, the unit-time matrix exponential, the two unimodular diagonal witnesses, exact matrix equality, the free real diagonal, and the count of unordered support edges. Section III.D and Table I give 25 and the split at 31, which makes the lower inequality for the residual range equivalent to the frozen universal lower bound within the exact-phase, positive-gauge specialization. The source poses the conjecture affirmatively. The later 23-edge formal refutation addresses the negation of this same proposition.",
+  "source_digest": "f5b0712efbb4361ef1824d7951e5d0dc56966cd29f614f113536b1f60b7f6677",
+  "target_id": "proposition"
+}
