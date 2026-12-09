@@ -9,5 +9,39 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-164928-E32F-BarrigaTenModeFourierEdgeBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is it true that every real symmetric $10\\times 10$ coupling matrix $H$ with nonnegative off-diagonal entries and connected support has at least $25$ edges whenever there exist input and output phase matrices $\\Phi^{\\mathrm{in}},\\Phi^{\\mathrm{out}}$ such that $\\Phi^{\\mathrm{out}}\\exp(-iH)\\Phi^{\\mathrm{in}}=F_{10}$?",
+          "title": "Barriga et al.’s 25-edge lower bound for the ten-mode discrete Fourier transform",
+          "value": "A universal lower bound on the number of nonzero couplings would tell designers which sparse graphs can be excluded in a search for single-stage ten-mode Fourier interferometers."
+        },
+        "zh": {
+          "statement": "设 $H$ 是实对称 $10\\times 10$ 耦合矩阵，非对角元非负，且支撑图连通。若存在输入和输出相位矩阵 $\\Phi^{\\mathrm{in}},\\Phi^{\\mathrm{out}}$ 使 $\\Phi^{\\mathrm{out}}\\exp(-iH)\\Phi^{\\mathrm{in}}=F_{10}$，是否每个这样的 $H$ 都至少有 $25$ 条边？",
+          "title": "Barriga 等人关于十模离散傅里叶变换的 25 边下界",
+          "value": "非零耦合数的普遍下界可用于筛选单级十模傅里叶干涉仪的候选图，排除边数低于下界的图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Edgar Barriga",
+          "Camila Muñoz",
+          "Alejandro Muñoz",
+          "Santiago Rojas-Rojas",
+          "Pablo Solano",
+          "Carla Hermann-Avigliano",
+          "Aldo Delgado"
+        ],
+        "locator": "§III.D, p. 11, third conjecture, lower inequality of Eq. (42) with N = 10 and ℓ = 5. The value ℓ = 5 is stated in the right column and in Table I.",
+        "path": "README.md",
+        "prior_credit": "Barriga et al. proposed the lower bound in §III.D and reported four 5-regular realizations with 25 edges. The TrureTuring theorem cited here refutes the ten-mode lower bound with a connected 23-edge real symmetric coupling matrix with nonnegative off-diagonal entries and exact diagonal phase shifts.",
+        "revision": "b705c3a408aeabdd23e39802b7a93a1cf9f6cd7d",
+        "sha256": "f5b0712efbb4361ef1824d7951e5d0dc56966cd29f614f113536b1f60b7f6677"
+      },
+      "state": "preparing",
+      "target_digest": "afdb0c56d81f74e8e44a442c59769800728f3e8767e7427ebeb28a9f1edf802a"
+    }
+  }
 }
