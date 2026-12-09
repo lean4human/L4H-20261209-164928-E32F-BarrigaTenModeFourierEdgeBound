@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "every real symmetric $10\\times 10$ coupling matrix $H$ with nonnegative off-diagonal entries and connected support",
+      "id": "admissible-coupling",
+      "lean_fragment": "∀ H : Matrix (Fin 10) (Fin 10) ℝ, H.IsSymm →\n    (∀ x y, x ≠ y → 0 ≤ H x y) → (BarrigaTenModeEdgeBound.supportGraph H).Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Index the modes by $0,\\ldots,9$ and set $(F_{10})_{xy}=\\exp(-2\\pi ixy/10)/\\sqrt{10}$.",
+      "id": "fourier-kernel",
+      "lean_fragment": "fun x y => Complex.exp (-(2 * Real.pi * Complex.I * (x : ℕ) * (y : ℕ)) / 10) / Real.sqrt 10",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exponential of $-iH$ is the complex matrix exponential at unit evolution time.",
+      "id": "propagator",
+      "lean_fragment": "NormedSpace.exp ((1 : ℝ) • ((-Complex.I) • H.map (↑)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The phase matrices are complex diagonal matrices whose diagonal entries have modulus $1$.",
+      "id": "phase-matrices",
+      "lean_fragment": "∃ z : Fin 10 → ℂ, (∀ x, ‖z x‖ = 1) ∧ Φ = Matrix.diagonal z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exist input and output phase matrices $\\Phi^{\\mathrm{in}},\\Phi^{\\mathrm{out}}$ such that $\\Phi^{\\mathrm{out}}\\exp(-iH)\\Phi^{\\mathrm{in}}=F_{10}$",
+      "id": "exact-realization",
+      "lean_fragment": "(∃ Φout Φin, BarrigaTenModeEdgeBound.IsUnimodularDiagonal Φout ∧\n      BarrigaTenModeEdgeBound.IsUnimodularDiagonal Φin ∧\n      Φout * BarrigaTenModeEdgeBound.propagator H * Φin = BarrigaTenModeEdgeBound.F10) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The support graph has one undirected edge for each $0\\le x<y\\le 9$ with $H_{xy}\\ne 0$.",
+      "id": "edge-count",
+      "lean_fragment": "((Finset.univ : Finset (Fin 10 × Fin 10)).filter\n    (fun p => p.1 < p.2 ∧ H p.1 p.2 ≠ 0)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The diagonal entries of $H$ are arbitrary real propagation terms.",
+      "id": "diagonal-terms",
+      "lean_fragment": "(∀ x y, x ≠ y → 0 ≤ H x y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has at least $25$ edges",
+      "id": "lower-bound",
+      "lean_fragment": "25 ≤ BarrigaTenModeEdgeBound.edgeCount H",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b705c3a408aeabdd23e39802b7a93a1cf9f6cd7d",
+  "reading": {
+    "en": {
+      "contribution": "The target states the ten-mode lower inequality of Eq. (42) in the real symmetric, connected, nonnegative off-diagonal model with exact diagonal input and output phases. It retains the affirmative proposition of the conjecture.",
+      "credit": "Edgar Barriga, Camila Muñoz, Alejandro Muñoz, Santiago Rojas-Rojas, Pablo Solano, Carla Hermann-Avigliano and Aldo Delgado proposed the bound in arXiv:2609.05644v1. The pinned TrureTuring result supplies the later formal refutation with 23 edges.",
+      "motivation": "An edge lower bound would let designers rule out sparse coupling graphs when searching for single-stage ten-mode Fourier interferometers.",
+      "statement": "Is it true that every real symmetric $10\\times 10$ coupling matrix $H$ with nonnegative off-diagonal entries and connected support has at least $25$ edges whenever there exist input and output phase matrices $\\Phi^{\\mathrm{in}},\\Phi^{\\mathrm{out}}$ such that $\\Phi^{\\mathrm{out}}\\exp(-iH)\\Phi^{\\mathrm{in}}=F_{10}$?",
+      "title": "Barriga et al.’s 25-edge lower bound for the ten-mode discrete Fourier transform"
+    },
+    "zh": {
+      "contribution": "本题把式 (42) 的十模下界写成全称命题。耦合矩阵实对称、非对角元非负且支撑连通，并通过对角输入、输出相位矩阵精确实现傅里叶变换。",
+      "credit": "Edgar Barriga、Camila Muñoz、Alejandro Muñoz、Santiago Rojas-Rojas、Pablo Solano、Carla Hermann-Avigliano 和 Aldo Delgado 在 arXiv:2609.05644v1 提出下界。固定版本的 TrureTuring 声明随后以 23 边的实现形式否证该命题。",
+      "motivation": "耦合边数的普遍下界可以帮助设计者筛除过于稀疏的候选图，缩小单级十模傅里叶干涉仪的搜索范围。",
+      "statement": "设 $H$ 是实对称 $10\\times 10$ 耦合矩阵，非对角元非负，且支撑图连通。若存在输入和输出相位矩阵 $\\Phi^{\\mathrm{in}},\\Phi^{\\mathrm{out}}$ 使 $\\Phi^{\\mathrm{out}}\\exp(-iH)\\Phi^{\\mathrm{in}}=F_{10}$，是否每个这样的 $H$ 都至少有 $25$ 条边？",
+      "title": "Barriga 等人关于十模离散傅里叶变换的 25 边下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-164928-E32F-BarrigaTenModeFourierEdgeBound",
+  "review_scope": {
+    "boundary_cases": "Zero off-diagonal entries give missing edges, and real diagonal values are free propagation terms. Exactly 25 edges meets the lower bound. At 31 edges and above, the conclusion holds from the edge count alone.",
+    "correspondence": {
+      "conclusion": "The conclusion is the inclusive lower bound 25 ≤ edgeCount H. Symmetry and the strict order on index pairs count each undirected edge once.",
+      "correspondence": "For ten modes, Eq. (41) begins at 31 edges. Graphs at or above that threshold already satisfy the 25 bound, so the lower-bound claim for the remaining exact realizations is equivalent to the universal lower bound on these realizations.",
+      "definitions": "Paper notation C for the single-particle coupling matrix becomes H with the interaction length absorbed. Fin 10 indexes modes. Nonzero off-diagonal entries define the support, and normalized F10 uses the negative exponential of Eq. (4).",
+      "hypotheses": "The frozen conjecture ranges over all real symmetric matrices with connected support and nonnegative off-diagonal entries, and requires existence of two complex unimodular diagonal matrices giving the exact Fourier identity.",
+      "reviewer": "site-review-7Tr52bwoy9bRgnX634vZ77qcML_8Dmv2_1NKz2m7iWg",
+      "scope": "The review concerns the ten-mode exact phase realization in the stated nonnegative gauge. The broader paper also discusses relabellings and physical layout and tolerances. The frozen goal concerns edge count in the algebraic model.",
+      "source_statement": "ArXiv:2609.05644v1, p. 11, §III.D, third conjecture, Eq. (42) and Table I. The lower inequality specializes to 25 edges at N = 10 and ℓ = 5."
+    },
+    "dependencies": "The target imports Mathlib for matrices, the complex exponential, the operator norm and simple graphs. The fixed TrureTuring module is a dependency of the proposed disproof and supplies independent witness evidence for this audit.",
+    "domains": "The matrix indices range over Fin 10, with real coupling entries and complex propagator and phase entries. Edge counts and the lower bound are natural numbers.",
+    "nonvacuity": "The fixed TrureTuring result certifies a real symmetric connected example satisfying the exact phase and sign conditions with 23 edges, so the hypotheses admit an actual realization.",
+    "preparer": "site-publication-b705c3a408aeabdd23e39802b7a93a1cf9f6cd7d",
+    "reviewer": "site-review-7Tr52bwoy9bRgnX634vZ77qcML_8Dmv2_1NKz2m7iWg",
+    "source_sha256": "f5b0712efbb4361ef1824d7951e5d0dc56966cd29f614f113536b1f60b7f6677",
+    "target_digest": "afdb0c56d81f74e8e44a442c59769800728f3e8767e7427ebeb28a9f1edf802a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Edgar Barriga",
+      "Camila Muñoz",
+      "Alejandro Muñoz",
+      "Santiago Rojas-Rojas",
+      "Pablo Solano",
+      "Carla Hermann-Avigliano",
+      "Aldo Delgado"
+    ],
+    "locator": "§III.D, p. 11, third conjecture, lower inequality of Eq. (42) with N = 10 and ℓ = 5. The value ℓ = 5 is stated in the right column and in Table I.",
+    "path": "README.md",
+    "prior_credit": "Barriga et al. proposed the lower bound in §III.D and reported four 5-regular realizations with 25 edges. The TrureTuring theorem cited here refutes the ten-mode lower bound with a connected 23-edge real symmetric coupling matrix with nonnegative off-diagonal entries and exact diagonal phase shifts.",
+    "revision": "b705c3a408aeabdd23e39802b7a93a1cf9f6cd7d",
+    "sha256": "f5b0712efbb4361ef1824d7951e5d0dc56966cd29f614f113536b1f60b7f6677"
+  },
+  "source_digest": "f5b0712efbb4361ef1824d7951e5d0dc56966cd29f614f113536b1f60b7f6677",
+  "sources": {
+    "README.md": {
+      "sha256": "f5b0712efbb4361ef1824d7951e5d0dc56966cd29f614f113536b1f60b7f6677"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix.Norms.L2Operator\n\n/-- The normalized discrete Fourier matrix with negative exponent. -/\nnoncomputable def BarrigaTenModeEdgeBound.F10 : Matrix (Fin 10) (Fin 10) ℂ :=\n  fun x y => Complex.exp (-(2 * Real.pi * Complex.I * (x : ℕ) * (y : ℕ)) / 10) / Real.sqrt 10\n\n/-- Each nonzero off-diagonal coupling gives one undirected edge. -/\nnoncomputable def BarrigaTenModeEdgeBound.edgeCount (H : Matrix (Fin 10) (Fin 10) ℝ) : ℕ :=\n  ((Finset.univ : Finset (Fin 10 × Fin 10)).filter\n    (fun p => p.1 < p.2 ∧ H p.1 p.2 ≠ 0)).card\n\n/-- The simple graph supported by the off-diagonal couplings. -/\ndef BarrigaTenModeEdgeBound.supportGraph (H : Matrix (Fin 10) (Fin 10) ℝ) :\n    SimpleGraph (Fin 10) :=\n  SimpleGraph.fromRel (fun x y => H x y ≠ 0)\n\n/-- Input and output phase shifts are diagonal with entries of modulus one. -/\ndef BarrigaTenModeEdgeBound.IsUnimodularDiagonal\n    (Φ : Matrix (Fin 10) (Fin 10) ℂ) : Prop :=\n  ∃ z : Fin 10 → ℂ, (∀ x, ‖z x‖ = 1) ∧ Φ = Matrix.diagonal z\n\n/-- The matrix exponential of the generator at unit evolution time. -/\nnoncomputable def BarrigaTenModeEdgeBound.propagator (H : Matrix (Fin 10) (Fin 10) ℝ) :\n    Matrix (Fin 10) (Fin 10) ℂ :=\n  letI : NormedAddCommGroup (Matrix (Fin 10) (Fin 10) ℂ) :=\n    Matrix.instL2OpNormedAddCommGroup\n  letI : NormedSpace ℂ (Matrix (Fin 10) (Fin 10) ℂ) :=\n    Matrix.instL2OpNormedSpace\n  letI : NormedRing (Matrix (Fin 10) (Fin 10) ℂ) :=\n    Matrix.instL2OpNormedRing\n  letI : NormedAlgebra ℂ (Matrix (Fin 10) (Fin 10) ℂ) :=\n    Matrix.instL2OpNormedAlgebra\n  NormedSpace.exp ((1 : ℝ) • ((-Complex.I) • H.map (↑)))\n\n/-- The lower inequality of Barriga et al., Eq. (42), specialized to ten modes. -/\ndef wishpool_target_prop : Prop :=\n  ∀ H : Matrix (Fin 10) (Fin 10) ℝ, H.IsSymm →\n    (∀ x y, x ≠ y → 0 ≤ H x y) → (BarrigaTenModeEdgeBound.supportGraph H).Connected →\n    (∃ Φout Φin, BarrigaTenModeEdgeBound.IsUnimodularDiagonal Φout ∧\n      BarrigaTenModeEdgeBound.IsUnimodularDiagonal Φin ∧\n      Φout * BarrigaTenModeEdgeBound.propagator H * Φin = BarrigaTenModeEdgeBound.F10) →\n    25 ≤ BarrigaTenModeEdgeBound.edgeCount H\n",
+    "state": "preparing",
+    "target_digest": "afdb0c56d81f74e8e44a442c59769800728f3e8767e7427ebeb28a9f1edf802a"
+  },
+  "target_id": "proposition"
+}
